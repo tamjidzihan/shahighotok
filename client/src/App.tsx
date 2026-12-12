@@ -4,7 +4,7 @@ import { HomePage } from "./pages/HomePage";
 import { ContactPage } from "./pages/ContactPage";
 import { PackagesPage } from "./pages/PackagesPage";
 import { NotFound } from "./pages/NotFound";
-// import { QuickTourPage } from "./pages/QuickTourPage";
+import { QuickTourPage } from "./pages/QuickTourPage";
 // import { RegistrationPage } from "./pages/RegistrationPage";
 
 export default function App() {
@@ -16,7 +16,8 @@ export default function App() {
           <Route path="/contact-us" element={<ContactPage />} />
           <Route path="/packages" element={<PackagesPage />} />
           <Route path="*" element={<NotFound />} />
-          {/*<Route path="/quick-tour" element={<QuickTourPage />} />
+          <Route path="/quick-tour" element={<QuickTourPage />} />
+          {/*
           <Route path="/register" element={<RegistrationPage />} />
            */}
         </Routes>
