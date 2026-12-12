@@ -196,3 +196,71 @@
     width: calc(100% - 70px);
   }
 }
+
+@media (max-width: 1023px) {
+  .mobile-navigation > .mobile-navigation-link,
+  .mobile-navigation-help > .mobile-navigation-link {
+    display: flex;
+    min-height: 3.75rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    letter-spacing: 0.12em;
+    transition:
+      color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .mobile-navigation > .mobile-navigation-link:hover,
+  .mobile-navigation > .mobile-navigation-link:focus-visible,
+  .mobile-navigation-help > .mobile-navigation-link:hover,
+  .mobile-navigation-help > .mobile-navigation-link:focus-visible {
+    color: var(--gold-300);
+  }
+
+  .mobile-navigation-help-menu {
+    gap: 0.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+    padding: 0.25rem 0 0.75rem;
+  }
+
+  .mobile-navigation-help-link {
+    min-height: 2.75rem;
+    justify-content: center;
+    color: rgb(255 255 255 / 78%);
+  }
+
+  .mobile-navigation-help-link:hover,
+  .mobile-navigation-help-link:focus-visible {
+    color: var(--gold-300);
+  }
+
+  .mobile-navigation-login {
+    min-height: 3.5rem;
+    width: 100%;
+    margin-top: 1.75rem;
+    border-color: rgb(255 255 255 / 52%);
+    color: white;
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-navigation-login:hover,
+  .mobile-navigation-login:focus-visible {
+    border-color: var(--gold-300);
+    color: var(--gold-300);
+  }
+
+  .mobile-navigation-home {
+    margin-top: auto;
+    align-self: center;
+  }
+
+  .mobile-navigation :focus-visible {
+    outline: 2px solid var(--gold-300);
+    outline-offset: 3px;
+  }
+}
