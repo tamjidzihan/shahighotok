@@ -249,7 +249,7 @@ export function HomePage() {
                 </a>
               </div>
             </div>
-            <div className="w-full" id="search">
+            <div className="home-hero-search w-full" id="search">
               <SearchPanel />
             </div>
           </div>
