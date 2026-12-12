@@ -9,7 +9,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { Breadcrumb } from "../components/layout/Breadcrumb";
 import { Button, buttonClasses as buttonStyles } from "../components/ui/Button";
 import { FormField, formControlClasses } from "../components/ui/FormField";
 
@@ -41,8 +40,7 @@ export function RegistrationPage() {
   return (
     <>
       <main className="subpage register-page">
-        <Breadcrumb title={loginMode ? "Member Login" : "Register"} />
-        <section className="relative overflow-hidden bg-linear-to-br from-surface-warm via-page-bg to-surface-gold py-14 md:py-16">
+        <section className="relative overflow-hidden bg-linear-to-br from-surface-warm via-page-bg to-surface-gold py-8 md:py-12">
           <div className="pointer-events-none absolute -right-20 top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full border border-line/70 md:block" />
           <div className="page-container page-container-inset relative">
             <span className="inline-flex rounded-full border border-line bg-white/70 px-4 py-2 text-[10px] font-bold tracking-widest text-maroon-800">
@@ -87,7 +85,7 @@ export function RegistrationPage() {
             </div>
           </div>
         </section>
-        <section className="bg-page-bg py-12 md:py-16">
+        <section className="bg-page-bg py-8 md:py-12">
           <div className="page-container page-container-inset">
             {!loginMode && (
               <ol
@@ -110,8 +108,9 @@ export function RegistrationPage() {
                 ))}
               </ol>
             )}
+
             <div
-              className={`mx-auto grid max-w-250 items-start gap-6 lg:gap-8 ${loginMode ? "lg:grid-cols-[minmax(0,620px)] lg:justify-center" : "lg:grid-cols-[1.15fr_.85fr]"}`}
+              className={`mx-auto grid max-w-350 items-start gap-6 lg:gap-10 ${loginMode ? "lg:grid-cols-[minmax(0,620px)] lg:justify-center" : "lg:grid-cols-[1.15fr_.85fr]"}`}
             >
               <div className="min-w-0 rounded-2xl border border-line bg-white p-5 shadow-[0_12px_36px_rgba(64,0,12,.08)] sm:p-8">
                 {loginMode ? (
