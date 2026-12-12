@@ -64,6 +64,29 @@
 }
 
 @layer components {
+  @keyframes home-scroll-glide {
+    0% {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+    18% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    76% {
+      opacity: 0.8;
+      transform: translateY(9px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+
+  .home-scroll-indicator::before {
+    animation: home-scroll-glide 1.55s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+  }
+
   .page-container {
     width: calc(100% - 70px);
     max-width: 1240px;
@@ -108,6 +131,12 @@
     color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-scroll-indicator::before {
+    animation: none;
   }
 }
 

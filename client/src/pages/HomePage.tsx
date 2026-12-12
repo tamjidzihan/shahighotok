@@ -224,7 +224,7 @@ export function HomePage() {
             href="#explore"
             className="absolute bottom-6 left-1/2 z-2 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] font-semibold tracking-[.12em] text-white/75"
           >
-            <span className="relative h-10 w-5.5 rounded-[14px] border border-white/60 before:absolute before:left-2.25 before:top-1.75 before:h-1.75 before:w-0.5 before:rounded-full before:bg-white" />
+            <span className="home-scroll-indicator relative h-10 w-5.5 rounded-[14px] border border-white/60 before:absolute before:left-2.25 before:top-1.75 before:h-1.75 before:w-0.5 before:rounded-full before:bg-white" />
             <span>SCROLL TO EXPLORE</span>
           </a>
         </section>
