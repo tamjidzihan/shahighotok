@@ -173,7 +173,7 @@ export function HomePage() {
           <div className="home-hero-layout relative z-1 mx-auto grid w-[calc(100%-70px)] max-w-310 items-center gap-12 py-28 lg:grid-cols-[1.12fr_.82fr]">
             <div className="home-hero-copy max-w-162.5">
               <span className="inline-flex min-h-8.5 items-center gap-2 rounded-full border border-gold-500/55 bg-maroon-950/30 px-4 text-[10px] font-bold tracking-wide text-gold-500">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />{" "}
+                <span className="home-hero-badge-dot h-1.5 w-1.5 rounded-full bg-gold-500" />{" "}
                 CELEBRATING 20+ YEARS OF EXCELLENCE
               </span>
               <h1 className="mt-6 mb-5 font-bondwell-serif text-[clamp(50px,6.1vw,78px)] font-semibold leading-[.99] tracking-[-.045em]">
