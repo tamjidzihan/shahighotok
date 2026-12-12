@@ -95,8 +95,27 @@
     }
   }
 
+  @keyframes home-hero-breath {
+    from {
+      transform: scale(1.025);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+
   .home-hero-badge-dot {
     animation: home-badge-pulse 2s ease-in-out 2;
+  }
+
+  .home-hero-backdrop {
+    transform: scale(1.025);
+    animation: home-hero-breath 8s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+
+  .home-hero-backdrop-active {
+    animation-play-state: running;
   }
 
   .home-scroll-indicator::before {
@@ -153,6 +172,15 @@
 @media (prefers-reduced-motion: reduce) {
   .home-hero-badge-dot {
     animation: none;
+  }
+
+  .home-hero-backdrop {
+    animation: none;
+    transform: scale(1.025);
+  }
+
+  .home-hero-backdrop-active {
+    animation-play-state: paused;
   }
 
   .home-scroll-indicator::before {

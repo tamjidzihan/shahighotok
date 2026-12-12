@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -158,12 +158,45 @@ const introFeatures = [
 ];
 
 export function HomePage() {
+  const heroRef = useRef<HTMLElement>(null);
+  const heroBackdropRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const backdrop = heroBackdropRef.current;
+    if (!hero || !backdrop || !("IntersectionObserver" in window)) return;
+
+    let isIntersecting = false;
+    const updatePlayback = () => {
+      backdrop.classList.toggle(
+        "home-hero-backdrop-active",
+        isIntersecting && document.visibilityState === "visible",
+      );
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isIntersecting = entry.isIntersecting;
+      updatePlayback();
+    });
+
+    observer.observe(hero);
+    document.addEventListener("visibilitychange", updatePlayback);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updatePlayback);
+    };
+  }, []);
+
   return (
     <>
       <main>
-        <section className="home-hero relative flex min-h-screen items-center overflow-hidden bg-maroon-950 text-white">
+        <section
+          ref={heroRef}
+          className="home-hero relative flex min-h-screen items-center overflow-hidden bg-maroon-950 text-white"
+        >
           <div
-            className="absolute inset-0 bg-cover bg-center"
+            ref={heroBackdropRef}
+            className="home-hero-backdrop absolute inset-0 bg-cover bg-center"
             style={{
               backgroundImage:
                 "linear-gradient(110deg,rgba(0,0,0,.78),rgba(0,0,0,.54) 45%,rgba(0,0,0,.66)),url('/images/hero-couple.jpg')",
