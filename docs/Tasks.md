@@ -14,6 +14,9 @@
 - [ ] **T2.1** Create `MatrimonyProfile` and `PartnerPreference` models in `backend/apps/profiles/models.py` and `/api/choices/` endpoint serving `docs/choices.json`.
 - [ ] **T2.2** Implement profile create/retrieve/update DRF serializers, permissions, and views with `18..65` / `>= 18` DOB validation, dynamic `castes_by_religion` validation, and `agreed_to_terms` check.
 - [ ] **T2.3** Connect `client/src/pages/RegistrationPage.tsx` (and profile edit/view flow) to `/api/choices/` and `/api/profile/` using React Query mutations and `client/src/types/matrimony.ts`.
+  - Fetch runtime dropdown choices from the backend/admin configuration.
+  - Render a required manual text input whenever a selected choice equals `Other` or `Others`.
+  - Submit custom answers through `custom_choices` and validate/store them separately on the backend.
 
 ## Phase 3: Search, Packages, Inquiries & Hardening
 - [ ] **T3.1** Implement paginated partner search/filter endpoint (`/api/profiles/search/`) in `backend/apps/profiles/filters.py` and `views.py` returning `PaginatedResponse<MatrimonyProfileSummary>` without leaking private phone numbers.

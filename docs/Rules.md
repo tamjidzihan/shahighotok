@@ -9,6 +9,8 @@
 ## 2. Backend (Django DRF) Rules
 - Keep views thin; put business logic, token generation/validation, and profile/search queries in serializers, service modules, or model managers.
 - Validate dropdown values against `docs/choices.json`, enforce `age >= 18` (and `<= 65` where applicable), require `agreed_to_terms=True` on registration, normalize emails, and generate unique `profile_code` values.
+- Load dropdown choices from the backend/admin configuration. Keep `docs/choices.json` as the initial taxonomy contract, not the runtime source of truth.
+- When a dropdown choice is `Other` or `Others`, require a manual answer in both frontend and backend. Submit custom answers through `custom_choices` keyed by dropdown field name; do not silently discard or merge them into approved taxonomy choices.
 - Configure `CORS_ALLOWED_ORIGINS` explicitly from environment variables (never use `*` with credentials).
 - Never expose private contact numbers (`candidate_phone`, `guardian_phone`) or unmasked private data in public unauthenticated or unpermitted list responses.
 - Keep secrets (`SECRET_KEY`, JWT signing key, DB password, email credentials) in `.env`—never committed to Git.

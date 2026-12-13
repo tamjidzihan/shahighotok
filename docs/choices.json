@@ -1,4 +1,13 @@
 {
+    "custom_choice": {
+        "triggers": [
+            "Other",
+            "Others"
+        ],
+        "field_suffix": "_custom",
+        "label": "Please specify",
+        "placeholder": "Enter your answer"
+    },
     "age_range": {
         "min": 18,
         "max": 65

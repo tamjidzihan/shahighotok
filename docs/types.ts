@@ -48,6 +48,12 @@ export type ResidencyStatus =
     | "Rental Residence";
 
 export interface MatrimonyChoices {
+    custom_choice: {
+        triggers: string[];
+        field_suffix: string;
+        label: string;
+        placeholder: string;
+    };
     age_range: {
         min: number;
         max: number;
@@ -107,6 +113,7 @@ export interface RegisterPayload {
     candidate_phone: string;
     guardian_phone?: string;
     agreed_to_terms: boolean;
+    custom_choices?: Record<string, string>;
 }
 
 export interface RegisterResponse {

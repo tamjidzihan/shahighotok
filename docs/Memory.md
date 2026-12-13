@@ -14,4 +14,5 @@
 - Inspect `client/package.json` to confirm exact installed library versions and npm scripts.
 - Inspect `client/src/App.tsx` and `client/src/lib/api.ts` to see existing route paths, Axios base URL, and interceptors.
 - Inspect `client/src/pages/RegistrationPage.tsx` and `HomePage.tsx` to align existing form field names and dropdown options with `docs/choices.json` and `client/src/types/matrimony.ts`.
-- Decide production database (PostgreSQL recommended) and email provider (SMTP / transactional API).
+- Production database: MySQL. Decide the email provider (SMTP / transactional API).
+- Dropdown choices are admin-managed at runtime. `docs/choices.json` supplies the initial taxonomy and custom-choice contract. `Other`/`Others` selections require manual text and use `custom_choices` for separate storage.

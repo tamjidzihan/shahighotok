@@ -3,7 +3,7 @@
 ## 1. High-Level System Overview
 This project uses a decoupled client-server architecture:
 - **Frontend (`client/`):** Vite + React + TypeScript application using Tailwind CSS (`src/styles.css`), React Router DOM (`src/App.tsx`), TanStack Query (`@tanstack/react-query`), and Axios (`src/lib/api.ts`).
-- **Backend (`backend/` — to be created):** Django + Django REST Framework (DRF) + `djangorestframework-simplejwt` + signed/expiring email verification tokens + PostgreSQL (or SQLite for local dev).
+- **Backend (`backend/` — to be created):** Django + Django REST Framework (DRF) + `djangorestframework-simplejwt` + signed/expiring email verification tokens + MySQL (or SQLite for local development).
 - **Shared Contracts:** `docs/choices.json` defines dropdown and filter taxonomies, while `client/src/types/matrimony.ts` defines TypeScript interfaces and choice union types.
 
 ## 2. Detailed Repository Folder Structure
@@ -29,7 +29,7 @@ matrimony-platform/
 │   │   └── settings/
 │   │       ├── __init__.py
 │   │       ├── base.py                 # DRF, SimpleJWT, CORS, email backend, env vars
-│   │       ├── dev.py                  # Local SQLite/Postgres + console email backend
+│   │       ├── dev.py                  # Local SQLite/MySQL + console email backend
 │   │       └── prod.py                 # Hardened security, HTTPS, SMTP/transactional email
 │   └── apps/
 │       ├── accounts/
@@ -121,6 +121,8 @@ Client Transport (client/src/lib/api.ts): Attaches Authorization: Bearer <access
 REST endpoints under /api/.
 
 docs/choices.json is loaded on the backend for serializer choice validation and exposed via /api/choices/ for frontend forms and filters.
+
+The `/api/choices/` response includes admin-managed runtime choices plus the custom-choice contract. When a field choice equals `Other` or `Others`, the frontend renders a required manual text input. The backend accepts custom answers in `custom_choices`, keyed by dropdown field name, and stores them separately from approved taxonomy choices.
 
 client/src/types/matrimony.ts mirrors API request/response shapes (AuthTokens, UserAccount, LoginPayload, RegisterPayload, RegisterResponse, VerifyEmailPayload, MatrimonyProfileSummary, MatrimonyProfileDetail, PartnerSearchParams, PaginatedResponse<T>, InquiryPayload).
 
