@@ -1,0 +1,328 @@
+:root {
+  --primary: #4a0014;
+  --secondary: #6d1028;
+  --accent: #c8a04b;
+  --body-fg: #241e20;
+  --body-bg: #f7f4ef;
+  --darkened-bg: #efe9df;
+  --header-bg: #4a0014;
+  --header-color: #fff;
+  --breadcrumbs-bg: #efe6da;
+  --link-fg: #74142f;
+  --link-hover-color: #4a0014;
+}
+
+body {
+  background: var(--body-bg);
+  color: var(--body-fg);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#header {
+  background: var(--header-bg);
+  color: var(--header-color);
+  border-bottom: 3px solid var(--accent);
+  padding: 12px 28px;
+}
+
+#header a:link,
+#header a:visited {
+  color: #fff;
+}
+
+.shahighotok-branding {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.shahighotok-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.shahighotok-brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(200, 160, 75, 0.8);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 23px;
+  font-style: italic;
+}
+
+.shahighotok-brand strong,
+.shahighotok-brand small {
+  display: block;
+  line-height: 1.15;
+}
+
+.shahighotok-brand strong {
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.shahighotok-brand small {
+  margin-top: 4px;
+  color: #eadcbf;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.breadcrumbs {
+  background: var(--breadcrumbs-bg);
+  border-bottom: 1px solid #dfd3c1;
+  color: #6f6257;
+}
+
+.breadcrumbs a {
+  color: var(--link-fg);
+}
+
+.module h2,
+.module caption,
+.inline-group h2 {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  background: var(--primary);
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.button.default,
+input[type="submit"].default,
+.submit-row input.default {
+  background: var(--secondary);
+}
+
+.button:hover,
+input[type="submit"]:hover,
+a.button:hover {
+  background: #30000d;
+}
+
+#changelist-filter {
+  background: #fff;
+  border-left: 3px solid var(--accent);
+}
+
+#changelist-filter h2 {
+  background: var(--primary);
+}
+
+.paginator a:link,
+.paginator a:visited {
+  background: var(--primary);
+}
+
+.shahighotok-dashboard {
+  margin-bottom: 20px;
+}
+
+.shahighotok-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 24px;
+  border: 1px solid #e2d7c6;
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, rgba(200, 160, 75, 0.12), transparent 55%),
+    #fff;
+}
+
+.shahighotok-welcome h1 {
+  margin: 4px 0 0;
+  color: var(--primary);
+  font-size: 24px;
+}
+
+.shahighotok-eyebrow {
+  margin: 0;
+  color: #806f59;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.shahighotok-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.shahighotok-stat-card {
+  min-height: 82px;
+  padding: 18px;
+  border: 1px solid #e2d7c6;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(74, 0, 20, 0.05);
+}
+
+.shahighotok-stat-card span,
+.shahighotok-stat-card strong {
+  display: block;
+}
+
+.shahighotok-stat-card span {
+  color: #75675d;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.shahighotok-stat-card strong {
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.shahighotok-stat-card-alert {
+  border-top: 3px solid var(--accent);
+}
+
+.shahighotok-choice-list-widget {
+  width: min(620px, 100%);
+}
+
+.shahighotok-choice-items {
+  display: grid;
+  gap: 9px;
+}
+
+.shahighotok-choice-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+}
+
+.shahighotok-choice-number {
+  color: #75675d;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.shahighotok-choice-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px !important;
+  border: 1px solid #cfc2ad !important;
+  border-radius: 6px;
+  background: #fff;
+  color: #241e20;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.shahighotok-choice-input:focus {
+  border-color: #8b2b43 !important;
+  outline: 2px solid rgba(200, 160, 75, 0.4);
+  outline-offset: 1px;
+}
+
+.shahighotok-choice-remove,
+.shahighotok-choice-add {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #d8cdbb;
+  border-radius: 6px;
+  background: #fff;
+  color: #5f172c;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shahighotok-choice-remove:hover,
+.shahighotok-choice-add:hover {
+  border-color: #8b2b43;
+  background: #f8f2f1;
+}
+
+.shahighotok-choice-remove:focus-visible,
+.shahighotok-choice-add:focus-visible {
+  outline: 2px solid #c8a04b;
+  outline-offset: 2px;
+}
+
+.shahighotok-choice-add {
+  margin: 14px 0 0 39px;
+  border-color: #74142f;
+  color: #74142f;
+}
+
+.shahighotok-choice-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.field-choices_text .help,
+.field-key .help,
+.field-label .help,
+.field-is_active .help {
+  max-width: 620px;
+  color: #75675d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .shahighotok-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  #header {
+    padding: 10px 16px;
+  }
+
+  .shahighotok-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shahighotok-choice-row {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .shahighotok-choice-remove {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .shahighotok-choice-add {
+    margin-left: 33px;
+  }
+}

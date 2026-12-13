@@ -11,6 +11,11 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { Button, buttonClasses as buttonStyles } from "../components/ui/Button";
 import { FormField, formControlClasses } from "../components/ui/FormField";
+import {
+  getChoiceCategoryOptions,
+  getDependentChoiceOptions,
+  type ChoiceOption,
+} from "../lib/api";
 
 export function RegistrationPage() {
   const location = useLocation();
@@ -20,12 +25,73 @@ export function RegistrationPage() {
   const [complete, setComplete] = useState(false);
   const [formError, setFormError] = useState("");
   const [loginError, setLoginError] = useState("");
+  const [religions, setReligions] = useState<ChoiceOption[]>([]);
+  const [religionsLoading, setReligionsLoading] = useState(true);
+  const [religionLoadError, setReligionLoadError] = useState("");
+  const [selectedReligionId, setSelectedReligionId] = useState("");
+  const [communities, setCommunities] = useState<ChoiceOption[]>([]);
+  const [communitiesLoading, setCommunitiesLoading] = useState(false);
+  const [communityLoadError, setCommunityLoadError] = useState("");
+  const [selectedCommunityId, setSelectedCommunityId] = useState("");
   useEffect(() => {
     setStep(1);
     setComplete(false);
     setFormError("");
     setLoginError("");
   }, [location.search]);
+  useEffect(() => {
+    if (loginMode) return;
+    let active = true;
+    setReligionsLoading(true);
+    getChoiceCategoryOptions("religion")
+      .then((options) => {
+        if (active) {
+          setReligions(options);
+          setReligionLoadError("");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setReligionLoadError(
+            "Religion options could not be loaded. Refresh the page to try again.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setReligionsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loginMode]);
+  useEffect(() => {
+    if (loginMode || !selectedReligionId) {
+      setCommunities([]);
+      setCommunitiesLoading(false);
+      setCommunityLoadError("");
+      return;
+    }
+    let active = true;
+    setCommunitiesLoading(true);
+    setCommunityLoadError("");
+    getDependentChoiceOptions("caste", selectedReligionId)
+      .then((options) => {
+        if (active) setCommunities(options);
+      })
+      .catch(() => {
+        if (active) {
+          setCommunityLoadError(
+            "Caste or community options could not be loaded. Select a different religion, then choose this one again to retry.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setCommunitiesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [loginMode, selectedReligionId]);
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (step < 4) {
@@ -275,35 +341,82 @@ export function RegistrationPage() {
                           placeholder="e.g. Rahman"
                         />
                       </FormField>
-                      <FormField label="Religion / Community">
+                      <FormField label="Religion">
                         <select
                           className={formControlClasses}
                           required
-                          defaultValue=""
+                          value={selectedReligionId}
+                          disabled={religionsLoading || Boolean(religionLoadError)}
+                          onChange={(event) => {
+                            setSelectedReligionId(event.target.value);
+                            setSelectedCommunityId("");
+                            setCommunities([]);
+                          }}
                         >
                           <option value="" disabled>
-                            Select —
+                            {religionsLoading
+                              ? "Loading religions..."
+                              : "Select religion"}
                           </option>
-                          <option>Islam</option>
-                          <option>Hinduism</option>
-                          <option>Christianity</option>
-                          <option>Buddhism</option>
-                          <option>Other</option>
+                          {religions.map((religion) => (
+                            <option key={religion.id} value={religion.id}>
+                              {religion.label}
+                            </option>
+                          ))}
                         </select>
+                        {religionLoadError && (
+                          <span className="text-xs text-danger-text" role="alert">
+                            {religionLoadError}
+                          </span>
+                        )}
+                        {!religionsLoading &&
+                          !religionLoadError &&
+                          religions.length === 0 && (
+                            <span className="text-xs text-muted" role="status">
+                              No religions are currently available.
+                            </span>
+                          )}
                       </FormField>
-                      <FormField label="Caste / Social Order">
+                      <FormField label="Caste or Community">
                         <select
                           className={formControlClasses}
                           required
-                          defaultValue=""
+                          value={selectedCommunityId}
+                          disabled={
+                            !selectedReligionId ||
+                            communitiesLoading ||
+                            Boolean(communityLoadError)
+                          }
+                          onChange={(event) =>
+                            setSelectedCommunityId(event.target.value)
+                          }
                         >
                           <option value="" disabled>
-                            Select —
+                            {!selectedReligionId
+                              ? "Select a religion first"
+                              : communitiesLoading
+                                ? "Loading communities..."
+                                : "Select caste or community"}
                           </option>
-                          <option>Not Applicable</option>
-                          <option>General</option>
-                          <option>Other</option>
+                          {communities.map((community) => (
+                            <option key={community.id} value={community.id}>
+                              {community.label}
+                            </option>
+                          ))}
                         </select>
+                        {communityLoadError && (
+                          <span className="text-xs text-danger-text" role="alert">
+                            {communityLoadError}
+                          </span>
+                        )}
+                        {selectedReligionId &&
+                          !communitiesLoading &&
+                          !communityLoadError &&
+                          communities.length === 0 && (
+                            <span className="text-xs text-muted" role="status">
+                              No communities are configured for this religion.
+                            </span>
+                          )}
                       </FormField>
                       <FormField
                         label="Date of Birth"

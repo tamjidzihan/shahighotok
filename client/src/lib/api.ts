@@ -14,6 +14,37 @@ export interface ContactMessage {
   message: string;
 }
 
+export interface ChoiceOption {
+  id: string;
+  value: string;
+  label: string;
+  sort_order: number;
+  requires_custom_answer: boolean;
+}
+
+interface ChoiceOptionsResponse {
+  options: ChoiceOption[];
+}
+
+export async function getChoiceCategoryOptions(
+  categoryName: string,
+): Promise<ChoiceOption[]> {
+  const response = await api.get<ChoiceOptionsResponse>(
+    `/choices/${encodeURIComponent(categoryName)}/`,
+  );
+  return response.data.options;
+}
+
+export async function getDependentChoiceOptions(
+  categoryName: string,
+  parentOptionId: string,
+): Promise<ChoiceOption[]> {
+  const response = await api.get<ChoiceOptionsResponse>(
+    `/choices/${encodeURIComponent(categoryName)}/${encodeURIComponent(parentOptionId)}/children/`,
+  );
+  return response.data.options;
+}
+
 export async function sendContactMessage(
   payload: ContactMessage,
 ): Promise<void> {

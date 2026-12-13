@@ -48,6 +48,21 @@ export type ResidencyStatus =
     | "Rental Residence";
 
 export interface MatrimonyChoices {
+    categories: ChoiceCategory[];
+    relationships: ChoiceRelationship[];
+    configurations: {
+        age_range?: {
+            min: number;
+            max: number;
+        };
+        custom_choice?: {
+            triggers: string[];
+            field_suffix: string;
+            label: string;
+            placeholder: string;
+        };
+        [key: string]: unknown;
+    };
     custom_choice: {
         triggers: string[];
         field_suffix: string;
@@ -61,13 +76,47 @@ export interface MatrimonyChoices {
     profile_created_by: ProfileCreatedBy[];
     looking_for: LookingFor[];
     religions: Religion[];
-    castes_by_religion: Record<string, string[]>;
     marital_statuses: MaritalStatus[];
     children_options: ChildrenOption[];
+    countries: string[];
+    divisions: string[];
     divisions_bd: BangladeshDivision[];
+    country_divisions: Record<string, string[]>;
     residency_statuses: ResidencyStatus[];
+    castes: string[];
     educations: string[];
     professions: string[];
+}
+
+export interface ChoiceOption {
+    id: string;
+    value: string;
+    label: string;
+    sort_order: number;
+    requires_custom_answer: boolean;
+    country?: {
+        id: string;
+        value: string;
+        label: string;
+    };
+}
+
+export interface ChoiceCategory {
+    name: string;
+    label: string;
+    description: string;
+    is_required: boolean;
+    allow_custom: boolean;
+    custom_choice_config: Record<string, unknown>;
+    options: ChoiceOption[];
+}
+
+export interface ChoiceRelationship {
+    parent_category: string;
+    parent_option_id: string;
+    child_category: string;
+    child_option_id: string;
+    sort_order: number;
 }
 
 export interface AuthTokens {
@@ -159,8 +208,8 @@ export interface MatrimonyProfileDetail extends MatrimonyProfileSummary {
 
 export interface PartnerSearchParams {
     looking_for?: LookingFor;
-    age_min?: number;
-    age_max?: number;
+    min_age?: number;
+    max_age?: number;
     religion?: string;
     country?: string;
     division?: string;

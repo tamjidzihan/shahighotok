@@ -22,7 +22,7 @@ The service offers human matchmaking, verified profiles, and in-person support. 
 
 - Human matchmaking, profile verification, and in-person support are confirmed service capabilities.
 - The repository contains a web frontend, but registration, login, and profile search are demonstrations rather than connected product workflows.
-- The contact form is wired to an API endpoint; the backend implementation is not present in this repository.
+- The Django backend foundation is implemented in `server/`; remaining business workflows and frontend integration are in progress.
 - Current membership package details and prices have not been confirmed.
 
 ## Brand Commitments

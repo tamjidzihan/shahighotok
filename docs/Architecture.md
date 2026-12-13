@@ -3,8 +3,8 @@
 ## 1. High-Level System Overview
 This project uses a decoupled client-server architecture:
 - **Frontend (`client/`):** Vite + React + TypeScript application using Tailwind CSS (`src/styles.css`), React Router DOM (`src/App.tsx`), TanStack Query (`@tanstack/react-query`), and Axios (`src/lib/api.ts`).
-- **Backend (`backend/` — to be created):** Django + Django REST Framework (DRF) + `djangorestframework-simplejwt` + signed/expiring email verification tokens + MySQL (or SQLite for local development).
-- **Shared Contracts:** `docs/choices.json` defines dropdown and filter taxonomies, while `client/src/types/matrimony.ts` defines TypeScript interfaces and choice union types.
+- **Backend (`server/`):** Django + Django REST Framework (DRF) + `djangorestframework-simplejwt` + signed/expiring email verification tokens + MySQL (or SQLite for local development).
+- **Shared Contracts:** `docs/choices.json` seeds the initial choice taxonomy; runtime choices are stored in Django and managed in the admin. `docs/api-contract.md` documents the current backend API.
 
 ## 2. Detailed Repository Folder Structure
 ```text
@@ -18,7 +18,7 @@ matrimony-platform/
 ├── docs/
 │   ├── choices.json                      # Single source of truth for dropdown & filter choices
 │   └── api-contract.md                 # Endpoint & payload reference for the agent
-├── backend/
+├── server/
 │   ├── .env.example
 │   ├── manage.py
 │   ├── requirements.txt
@@ -41,12 +41,18 @@ matrimony-platform/
 │       │   ├── permissions.py          # IsEmailVerified permission class
 │       │   ├── urls.py
 │       │   └── tests.py
+│       ├── choices/
+│       │   ├── models.py               # Dedicated choice tables; Country → Division foreign key
+│       │   ├── admin.py                # Per-choice management and Country division inline
+│       │   ├── services.py             # Cached choice catalogs and public configuration
+│       │   ├── validators.py            # Active choice validation
+│       │   ├── views.py                # Public choice, country division & configuration APIs
+│       │   └── management/commands/seed_choices.py
 │       ├── profiles/
 │       │   ├── __init__.py
-│       │   ├── models.py               # MatrimonyProfile & PartnerPreference models
-│       │   ├── serializers.py          # Public summary vs. full/private serializers + 18+ check
-│       │   ├── views.py                # /api/choices/, /api/profile/me/, /api/profiles/search/
-│       │   ├── filters.py              # Age, religion, country, division, education, profession
+│       │   ├── models.py               # MatrimonyProfile with dedicated choice-table foreign keys
+│       │   ├── serializers.py          # Choice, Country → Division, custom-answer & age validation
+│       │   ├── views.py                # Profile endpoints and paginated, privacy-safe search
 │       │   ├── urls.py
 │       │   └── tests.py
 │       ├── packages/
@@ -120,10 +126,10 @@ Client Transport (client/src/lib/api.ts): Attaches Authorization: Bearer <access
 4. Data & API Contract Principles
 REST endpoints under /api/.
 
-docs/choices.json is loaded on the backend for serializer choice validation and exposed via /api/choices/ for frontend forms and filters.
+`docs/choices.json` is loaded by the `seed_choices` management command. Admin-managed database records are authoritative at runtime and exposed via `/api/choices/`; active choices are cached briefly and cache-invalidated when changed.
 
-The `/api/choices/` response includes admin-managed runtime choices plus the custom-choice contract. When a field choice equals `Other` or `Others`, the frontend renders a required manual text input. The backend accepts custom answers in `custom_choices`, keyed by dropdown field name, and stores them separately from approved taxonomy choices.
+The `/api/choices/` response includes options from dedicated models, Country → Division and Religion → Caste/Community dependencies, public configuration, and flat labels for simple dropdowns. Options marked `requires_custom_answer` trigger a manual text input. The backend accepts custom answers in `custom_choices`, keyed by profile field name, and stores them separately from the selected choice.
 
-client/src/types/matrimony.ts mirrors API request/response shapes (AuthTokens, UserAccount, LoginPayload, RegisterPayload, RegisterResponse, VerifyEmailPayload, MatrimonyProfileSummary, MatrimonyProfileDetail, PartnerSearchParams, PaginatedResponse<T>, InquiryPayload).
+`docs/types.ts` describes shared request/response contracts, including the dynamic choice payload and `min_age` / `max_age` search parameters. Frontend API integration remains a separate task.
 
 Sensitive PII (candidate_phone, guardian_phone) is never returned in public unauthenticated or unpermitted list responses.

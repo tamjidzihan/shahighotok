@@ -1,0 +1,34 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<div class="shahighotok-dashboard">
+  <section class="shahighotok-welcome" aria-labelledby="dashboard-title">
+    <div>
+      <p class="shahighotok-eyebrow">Platform overview</p>
+      <h1 id="dashboard-title">Welcome, {{ request.user.email }}</h1>
+    </div>
+  </section>
+
+  <section class="shahighotok-stat-grid" aria-label="Platform statistics">
+    <article class="shahighotok-stat-card">
+      <span>Member accounts</span>
+      <strong>{{ admin_stats.members }}</strong>
+    </article>
+    <article class="shahighotok-stat-card">
+      <span>Matrimony profiles</span>
+      <strong>{{ admin_stats.profiles }}</strong>
+    </article>
+    <article class="shahighotok-stat-card">
+      <span>Verified members</span>
+      <strong>{{ admin_stats.verified }}</strong>
+    </article>
+    <article class="shahighotok-stat-card shahighotok-stat-card-alert">
+      <span>Pending custom answers</span>
+      <strong>{{ admin_stats.pending_choices }}</strong>
+    </article>
+  </section>
+</div>
+
+{{ block.super }}
+{% endblock %}

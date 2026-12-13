@@ -87,6 +87,26 @@
         "Khulna",
         "Rangpur"
     ],
+    "divisions_by_country": {
+        "Bangladesh": [
+            "Dhaka",
+            "Chattogram",
+            "Sylhet",
+            "Barishal",
+            "Rajshahi",
+            "Mymensingh",
+            "Khulna",
+            "Rangpur"
+        ]
+    },
+    "countries": [
+        "Bangladesh",
+        "United Kingdom",
+        "United States",
+        "Canada",
+        "Australia",
+        "United Arab Emirates"
+    ],
     "residency_statuses": [
         "Citizen",
         "Permanent Resident",

@@ -1,7 +1,7 @@
 # PRD.md — Product Requirements Document
 
 ## 1. Objective
-Build a full-stack matrimonial web platform with a React + TypeScript + Tailwind + React Router DOM + React Query + Axios frontend (`client/`) and a Django DRF backend (`backend/`) featuring JWT authentication and email verification.
+Build a full-stack matrimonial web platform with a React + TypeScript + Tailwind + React Router DOM + React Query + Axios frontend (`client/`) and a Django DRF backend (`server/`) featuring JWT authentication and email verification.
 
 ## 2. Core User Roles
 - **Visitor / Guest:** Can browse public landing sections, view packages, take a quick tour, submit contact/inquiry forms, run partner search previews, and start registration.
@@ -11,11 +11,12 @@ Build a full-stack matrimonial web platform with a React + TypeScript + Tailwind
 
 ## 3. Key Features & Workflows
 1. **Landing & Discovery (`HomePage`, `QuickTourPage`, `PackagesPage`, `ContactPage`):**
-   - Hero section, trust metrics, 4-step process overview, featured profile previews, partner quick-search form (`looking_for`, `age_min`/`age_max` within `18..65`, `religion`, `country`/`division`), packages overview, and contact/consultation submission (`InquiryPayload`).
+   - Hero section, trust metrics, 4-step process overview, featured profile previews, partner quick-search form (`looking_for`, `min_age`/`max_age` within the configured age range, `religion`, `country`/`division`), packages overview, and contact/consultation submission (`InquiryPayload`).
 2. **Multi-Step Profile Registration (`RegistrationPage`):**
-   - Captures `profile_created_by` (`Myself`, `Parent`, `Guardian`, `Relatives`, `Friend`, `Others`), `looking_for` (`Bride`/`Groom`), `first_name`, `last_name`, `date_of_birth` (age `18..65`), `religion` & `caste` (keyed by `castes_by_religion`), `education`, `profession`, `marital_status`, `have_children`, `present_country`, `present_division`, `present_district`, `present_state`, `present_city`, `residency_status`, `email`, `candidate_phone`, `guardian_phone`, `password`/`password_confirm`, and `agreed_to_terms`.
+   - Captures `profile_created_by` (`Myself`, `Parent`, `Guardian`, `Relatives`, `Friend`, `Others`), `looking_for` (`Bride`/`Groom`), `first_name`, `last_name`, `date_of_birth` (age `18..65`), `religion`, `caste`, `education`, `profession`, `marital_status`, `have_children`, `present_country`, `present_division`, `present_district`, `present_state`, `present_city`, `residency_status`, `email`, `candidate_phone`, `guardian_phone`, `password`/`password_confirm`, and `agreed_to_terms`.
+   - Country is selected before its Division, and Religion before Caste/Community; each dependent list is filtered by its selection.
    - Dropdown choices are loaded from the backend, with `docs/choices.json` providing the initial taxonomy and contracts.
-   - Selecting an admin-configured choice named `Other` or `Others` reveals a required manual text input. The chosen field value and custom answer are submitted together; custom answers are stored separately and made available for future admin approval or taxonomy updates.
+   - Selecting an admin-configured choice marked `requires_custom_answer` reveals a required manual text input. The chosen field value and custom answer are submitted together; custom answers are stored separately and made available for future admin approval or taxonomy updates.
 3. **Authentication & Email Verification:**
    - Sign up (`RegisterPayload` -> `RegisterResponse`), login by email or `profile_code` (`LoginPayload` -> `AuthTokens`), token refresh, logout, email verification (`VerifyEmailPayload`), resend verification email, and current user lookup (`/api/auth/me/` -> `UserAccount`).
 4. **Profile Management & Search:**
