@@ -53,7 +53,7 @@ python manage.py createsuperuser
 
 The customized admin provides:
 
-- Branded ShahiGhotok dashboard and styling
+- Branded dashboard using the shared ShahiGhotok logo and Lora/Poppins fonts
 - Member verification and activation actions
 - Dedicated admin-managed choice lists, country divisions, and configuration
 - Pending custom-answer review and approve/reject actions

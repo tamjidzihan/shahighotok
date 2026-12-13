@@ -271,7 +271,18 @@ class ChoiceCatalogTests(APITestCase):
             password="SecureAdminPassword123!",
             profile_code="SG12345678",
         )
+
+        login_page = self.client.get("/admin/login/")
+        self.assertEqual(login_page.status_code, status.HTTP_200_OK)
+        self.assertContains(login_page, "shahighotok-login.css")
+        self.assertContains(login_page, 'src="/static/shahighotok_nav.svg"')
+        self.assertContains(login_page, 'href="/static/admin/css/shahighotok-login.css"')
+
         self.client.force_login(admin_user)
+        dashboard = self.client.get("/admin/")
+        self.assertEqual(dashboard.status_code, status.HTTP_200_OK)
+        self.assertContains(dashboard, "shahighotok-admin.css")
+        self.assertContains(dashboard, 'src="/static/shahighotok_nav.svg"')
 
         country_form = self.client.get("/admin/choices/country/add/")
         self.assertEqual(country_form.status_code, status.HTTP_200_OK)
